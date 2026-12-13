@@ -1,7 +1,16 @@
 # Changelog do Vídeo de colagem
 
-Mesmo formato do CHANGELOG.md da raiz (o do Vídeo cartoon). A versão vale aqui, no `modulos.json` (módulo
-`video-colagem`) e na marca `video-colagem-v<versão>` do git.
+A versão vale aqui, no `modulos.json` (módulo `video-colagem`) e na marca `video-colagem-v<versão>` do git. Até a
+0.1.0 o módulo morava no repositório [meu-bot-video](https://github.com/diegofornalha/meu-bot-video), em `colagem/`.
+
+## 0.1.1 — 2026-12-13
+
+### Mudou
+- **Repositório próprio**: o Vídeo de colagem passa a morar em `diegofornalha/meu-bot-video-colagem` e se instala
+  colando o link em Módulos › Meus módulos. O id (`video-colagem`), a porta (8881) e a pasta dos dados
+  (`~/.local/share/meu-bot-video/colagem`) são os mesmos: os projetos de antes continuam lá.
+- Para testar sem tocar no Estúdio de verdade, os scripts aceitam `PORTA_DE_TESTE` (outra porta),
+  `MODULO_DADOS` (outra pasta de dados) e `COLAGEM_SEM_BAIXAR=1` (não baixa tipos, mapas nem o Python ao ligar).
 
 ## 0.1.0 — 2026-12-11
 

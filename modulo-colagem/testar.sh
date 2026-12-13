@@ -1,7 +1,8 @@
 #!/bin/sh
 # Teste do módulo (contrato do meu-bot): linhas de ferramenta e uma linha "teste=ok" ou "teste=erro <motivo>".
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
-printf 'ferramenta\testudio-de-colagem\tPágina do Estúdio de colagem em 127.0.0.1:8881\n'
+PORTA=${PORTA_DE_TESTE:-8881}
+printf 'ferramenta\testudio-de-colagem\tPágina do Estúdio de colagem em 127.0.0.1:%s\n' "$PORTA"
 printf 'ferramenta\tpython\tPython com NumPy, OpenCV e Pillow (ambiente do módulo) para desenhar e renderizar as cenas\n'
 RAIZ=$(cd "$(dirname "$0")/.." && pwd)
 command -v node >/dev/null 2>&1 || { echo "teste=erro falta o Node (22 ou mais novo)"; exit 0; }
@@ -12,4 +13,4 @@ P=$(node --input-type=module -e "import { acharPython } from '$RAIZ/colagem/font
 [ "$P" = "ok" ] || { echo "teste=erro falta o Python 3.9 ou mais novo (no Mac: xcode-select --install, ou brew install python)"; exit 0; }
 TOKEN=""
 for f in "${MODULO_PAGINA_TOKEN:-}" "${MODULO_DIR:-$RAIZ/modulo-colagem}/pagina.token"; do [ -n "$f" ] && [ -f "$f" ] && { TOKEN=$(cat "$f"); break; }; done
-if curl -fsS "http://127.0.0.1:8881/api/saude${TOKEN:+?token=$TOKEN}" >/dev/null 2>&1; then echo "teste=ok"; else echo "teste=erro a página não respondeu em 127.0.0.1:8881"; fi
+if curl -fsS "http://127.0.0.1:$PORTA/api/saude${TOKEN:+?token=$TOKEN}" >/dev/null 2>&1; then echo "teste=ok"; else echo "teste=erro a página não respondeu em 127.0.0.1:$PORTA"; fi
